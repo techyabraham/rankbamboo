@@ -1,0 +1,1263 @@
+﻿<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RankBamboo JV Partner Program</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'inter': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            'brand': {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+      border-radius: 16px;
+    }
+    
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+    }
+    
+    .glow-effect {
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.3), 0 0 100px rgba(139, 92, 246, 0.2);
+    }
+    
+    .stat-glow {
+      text-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse-slow 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .grid-bg {
+      background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .countdown-digit {
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    
+    .prize-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+    
+    .commission-badge {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.1) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    
+    .section-divider {
+      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+      height: 1px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-950 text-white overflow-auto scroll-smooth"><!-- Sticky Navigation -->
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50 border-b border-slate-800/50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo -->
+     <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+       </svg>
+      </div><span class="text-xl font-bold">RankBamboo</span> <span class="hidden sm:inline-flex px-2 py-1 text-xs font-medium bg-brand-500/20 text-brand-300 rounded-full border border-brand-500/30">JV Partner</span>
+     </div><!-- Nav Links - Desktop -->
+     <div class="hidden lg:flex items-center space-x-8"><a href="#prizes" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Prizes</a> <a href="#funnel" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Funnel</a> <a href="#promote" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">How to Promote</a> <a href="#product" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Product</a> <a href="#tools" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Promo Tools</a>
+     </div><!-- CTA Button --> <a href="#get-link" class="gradient-bg px-5 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity flex items-center space-x-2" id="nav-cta"> <span>Get Affiliate Link</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg></a>
+    </div>
+   </div>
+  </nav><!-- Main Content Wrapper -->
+  <div class="app-wrapper w-full"><!-- Hero Section -->
+   <section class="relative min-h-screen pt-24 md:pt-32 pb-20 overflow-hidden"><!-- Background Effects -->
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"><!-- Left Content -->
+      <div class="space-y-8"><!-- Launch Badge -->
+       <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30"><span class="relative flex h-2 w-2"> <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span> <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span> </span> <span class="text-sm font-medium text-brand-300">Promote RankBamboo - The BIGGEST Launch of 2026!</span>
+       </div><!-- Headline -->
+       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight" id="hero-headline"><span class="text-white">Partner With</span> <br><span class="gradient-text">RankBamboo</span> <br><span class="text-white">Launch</span></h1><!-- Subheadline -->
+       <p class="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-xl" id="hero-subheadline">RankBamboo Tracks Your Brand Visibility, Identifies What’s Blocking AI Recommendations,
+And Grows Your Presence Across Traditional Search Engines + AI Searches</p><!-- Stats Row -->
+       <div class="flex flex-wrap gap-4">
+        <div class="commission-badge px-5 py-3 rounded-2xl">
+         <div class="text-2xl font-bold text-green-400">
+          50%
+         </div>
+         <div class="text-xs text-green-300/80 font-medium">
+          Commissions
+         </div>
+        </div>
+        <div class="prize-card px-5 py-3 rounded-2xl">
+         <div class="text-2xl font-bold text-amber-400">
+          $5,000+
+         </div>
+         <div class="text-xs text-amber-300/80 font-medium">
+          In Prizes
+         </div>
+        </div>
+        <div class="gradient-border px-5 py-3">
+         <div class="text-2xl font-bold text-brand-300">
+          $491
+         </div>
+         <div class="text-xs text-brand-300/80 font-medium">
+          per customer
+         </div>
+        </div>
+       </div><!-- CTA Buttons -->
+       <div class="flex flex-col sm:flex-row gap-4 pt-4"><a href="#get-link" class="gradient-bg px-8 py-4 rounded-full text-lg font-bold hover:opacity-90 transition-all hover:scale-105 text-center flex items-center justify-center space-x-2 glow-effect" id="hero-cta"> <span>Get Your Affiliate Link</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a> <a href="#product" class="px-8 py-4 rounded-full text-lg font-semibold border border-slate-700 hover:border-brand-500/50 hover:bg-slate-800/50 transition-all text-center"> Learn More </a>
+       </div>
+      </div><!-- Right Content - Dashboard Mockup -->
+      <div class="relative">
+       <div class="animate-float"><!-- Main Dashboard Card -->
+        <div class="relative bg-slate-900/80 rounded-3xl border border-slate-700/50 p-6 backdrop-blur-xl glow-effect"><!-- Dashboard Header -->
+         <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center space-x-3">
+           <div class="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+           </div><span class="font-semibold">AI Visibility Score</span>
+          </div><span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">+24% â†‘</span>
+         </div><!-- Chart Visualization -->
+         <div class="relative h-48 mb-6">
+          <svg class="w-full h-full" viewbox="0 0 400 150"><defs>
+            <lineargradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+             <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.3" />
+             <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0" />
+            </lineargradient>
+            <lineargradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+             <stop offset="0%" style="stop-color:#6366f1" />
+             <stop offset="50%" style="stop-color:#8b5cf6" />
+             <stop offset="100%" style="stop-color:#a855f7" />
+            </lineargradient>
+           </defs> <path d="M0,120 Q50,100 100,90 T200,60 T300,40 T400,20 L400,150 L0,150 Z" fill="url(#chartGradient)" /> <path d="M0,120 Q50,100 100,90 T200,60 T300,40 T400,20" fill="none" stroke="url(#lineGradient)" stroke-width="3" /> <circle cx="400" cy="20" r="6" fill="#a855f7" /> <circle cx="400" cy="20" r="10" fill="#a855f7" opacity="0.3" />
+          </svg>
+         </div><!-- Stats Grid -->
+         <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-800/50 rounded-xl p-3 text-center">
+           <div class="text-2xl font-bold text-brand-400">
+            87%
+           </div>
+           <div class="text-xs text-slate-400">
+            AI Coverage
+           </div>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-3 text-center">
+           <div class="text-2xl font-bold text-green-400">
+            142
+           </div>
+           <div class="text-xs text-slate-400">
+            Rankings
+           </div>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-3 text-center">
+           <div class="text-2xl font-bold text-purple-400">
+            9.2x
+           </div>
+           <div class="text-xs text-slate-400">
+            ROI
+           </div>
+          </div>
+         </div>
+        </div><!-- Floating Badge -->
+        <div class="absolute -top-4 -right-4 bg-amber-500 text-amber-950 px-4 py-2 rounded-full font-bold text-sm shadow-lg shadow-amber-500/30">
+         ðŸ† Win Prizes!
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Launch Countdown Section -->
+   <section id="launch" class="py-20 md:py-28 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-brand-950/20 to-slate-950"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/30 mb-8"><span class="relative flex h-2 w-2"> <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span> <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span> </span> <span class="text-sm font-medium text-red-300">Launch Event</span>
+     </div>
+     <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Mark Your Calendar</span></h2>
+     <p class="text-xl text-slate-400 mb-12">Launch begins at:</p><!-- Launch Date Display -->
+     <div class="inline-flex flex-col items-center">
+      <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 p-8 md:p-12 glow-effect">
+       <div class="text-4xl sm:text-5xl md:text-6xl font-black gradient-text mb-4" id="launch-date-display">
+        January 15, 2025
+       </div>
+       <div class="text-2xl sm:text-3xl font-bold text-white" id="launch-time-display">
+        11:00 AM EST
+       </div>
+      </div><!-- Countdown Grid -->
+      <div class="grid grid-cols-4 gap-3 md:gap-6 mt-8">
+       <div class="countdown-digit rounded-2xl p-4 md:p-6 text-center min-w-[70px] md:min-w-[100px]">
+        <div class="text-2xl md:text-4xl font-black text-brand-400" id="countdown-days">
+         --
+        </div>
+        <div class="text-xs md:text-sm text-slate-400 font-medium">
+         Days
+        </div>
+       </div>
+       <div class="countdown-digit rounded-2xl p-4 md:p-6 text-center min-w-[70px] md:min-w-[100px]">
+        <div class="text-2xl md:text-4xl font-black text-brand-400" id="countdown-hours">
+         --
+        </div>
+        <div class="text-xs md:text-sm text-slate-400 font-medium">
+         Hours
+        </div>
+       </div>
+       <div class="countdown-digit rounded-2xl p-4 md:p-6 text-center min-w-[70px] md:min-w-[100px]">
+        <div class="text-2xl md:text-4xl font-black text-brand-400" id="countdown-mins">
+         --
+        </div>
+        <div class="text-xs md:text-sm text-slate-400 font-medium">
+         Minutes
+        </div>
+       </div>
+       <div class="countdown-digit rounded-2xl p-4 md:p-6 text-center min-w-[70px] md:min-w-[100px]">
+        <div class="text-2xl md:text-4xl font-black text-brand-400" id="countdown-secs">
+         --
+        </div>
+        <div class="text-xs md:text-sm text-slate-400 font-medium">
+         Seconds
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Mango Section -->
+   <section id="mango" class="py-0">
+    <iframe src="/mango.html" title="Mango Addition" class="w-full border-0 h-[2900px] md:h-[2100px] lg:h-[1900px]" loading="lazy"></iframe>
+   </section>
+   <!-- Section Divider -->
+   <div class="section-divider"></div><!-- Prizes Section -->
+   <section id="prizes" class="py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 mb-6"><span class="text-amber-400">ðŸ†</span> <span class="text-sm font-medium text-amber-300">Prize Pool</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Win Big </span> <span class="gradient-text">Prizes</span></h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">Compete for amazing cash prizes and bonuses during our launch period</p>
+     </div><!-- Prize Cards Grid -->
+     <div class="grid md:grid-cols-3 gap-6 lg:gap-8"><!-- 1st Place -->
+      <div class="relative group">
+       <div class="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-yellow-500/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+       <div class="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-amber-500/30 p-8 card-hover">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 px-6 py-2 rounded-full font-bold text-sm">
+         ðŸ¥‡ 1st Place
+        </div>
+        <div class="text-center pt-6">
+         <div class="text-5xl md:text-6xl font-black text-amber-400 mb-2">
+          $2,500
+         </div>
+         <div class="text-slate-400">
+          Cash Prize
+         </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-slate-700/50">
+         <ul class="space-y-3">
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Direct bank transfer</span></li>
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Winner spotlight feature</span></li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- 2nd Place -->
+      <div class="relative group">
+       <div class="absolute inset-0 bg-gradient-to-r from-slate-400/20 to-slate-300/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+       <div class="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-500/30 p-8 card-hover">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-slate-300 to-slate-400 text-slate-900 px-6 py-2 rounded-full font-bold text-sm">
+         ðŸ¥ˆ 2nd Place
+        </div>
+        <div class="text-center pt-6">
+         <div class="text-5xl md:text-6xl font-black text-slate-300 mb-2">
+          $1,500
+         </div>
+         <div class="text-slate-400">
+          Cash Prize
+         </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-slate-700/50">
+         <ul class="space-y-3">
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-slate-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Direct bank transfer</span></li>
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-slate-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Promotional support</span></li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- 3rd Place -->
+      <div class="relative group">
+       <div class="absolute inset-0 bg-gradient-to-r from-orange-600/20 to-orange-500/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+       <div class="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-orange-600/30 p-8 card-hover">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-2 rounded-full font-bold text-sm">
+         ðŸ¥‰ 3rd Place
+        </div>
+        <div class="text-center pt-6">
+         <div class="text-5xl md:text-6xl font-black text-orange-400 mb-2">
+          $1,000
+         </div>
+         <div class="text-slate-400">
+          Cash Prize
+         </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-slate-700/50">
+         <ul class="space-y-3">
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Direct bank transfer</span></li>
+          <li class="flex items-center space-x-3 text-slate-300">
+           <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg><span>Partner recognition</span></li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div><!-- Additional Prize Info -->
+     <div class="mt-12 text-center">
+      <div class="inline-flex items-center space-x-4 bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 px-6 py-4">
+       <div class="flex items-center space-x-2">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg><span class="text-slate-300">All prizes paid within 7 days of launch end</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- How To Promote Section -->
+   <section id="promote" class="py-20 md:py-28 relative">
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30 mb-6"><span class="text-brand-400">ðŸš€</span> <span class="text-sm font-medium text-brand-300">Get Started</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">How To </span> <span class="gradient-text">Promote</span></h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">Three simple steps to start earning commissions</p>
+     </div><!-- Steps Grid -->
+     <div class="grid md:grid-cols-3 gap-8 relative"><!-- Connection Line - Desktop -->
+      <div class="hidden md:block absolute top-24 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-brand-500 via-purple-500 to-brand-500"></div><!-- Step 1 -->
+      <div class="relative">
+       <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 p-8 card-hover relative z-10">
+        <div class="absolute -top-5 left-8 w-10 h-10 rounded-full gradient-bg flex items-center justify-center text-lg font-bold shadow-lg shadow-brand-500/30">
+         1
+        </div>
+        <div class="pt-4">
+         <div class="w-16 h-16 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-brand-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3">Get Your Link</h3>
+         <p class="text-slate-400 leading-relaxed">Request your unique affiliate link through the JV page. Takes less than 60 seconds.</p>
+        </div>
+       </div>
+      </div><!-- Step 2 -->
+      <div class="relative">
+       <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 p-8 card-hover relative z-10">
+        <div class="absolute -top-5 left-8 w-10 h-10 rounded-full gradient-bg flex items-center justify-center text-lg font-bold shadow-lg shadow-brand-500/30">
+         2
+        </div>
+        <div class="pt-4">
+         <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3">Share With Audience</h3>
+         <p class="text-slate-400 leading-relaxed">Use our done-for-you emails, social posts, and promotional materials to share with your list.</p>
+        </div>
+       </div>
+      </div><!-- Step 3 -->
+      <div class="relative">
+       <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 p-8 card-hover relative z-10">
+        <div class="absolute -top-5 left-8 w-10 h-10 rounded-full gradient-bg flex items-center justify-center text-lg font-bold shadow-lg shadow-brand-500/30">
+         3
+        </div>
+        <div class="pt-4">
+         <div class="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-white mb-3">Earn Commissions</h3>
+         <p class="text-slate-400 leading-relaxed">Get paid 50% on all front-end sales and commissions on the entire funnel. Payments processed quickly.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Why Promote / Benefits Section -->
+   <section class="py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 mb-6"><span class="text-green-400">âœ“</span> <span class="text-sm font-medium text-green-300">Benefits</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Why </span> <span class="gradient-text">Promote RankBamboo?</span></h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">Here's what makes this launch an amazing opportunity</p>
+     </div><!-- Benefits Grid -->
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Benefit 1 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">50% Commissions</h3>
+       <p class="text-slate-400 text-sm">Generous commission structure on all front-end sales with recurring potential</p>
+      </div><!-- Benefit 2 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">High Conversions</h3>
+       <p class="text-slate-400 text-sm">Professionally designed sales pages with proven copy that converts traffic into buyers</p>
+      </div><!-- Benefit 3 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Quality Product</h3>
+       <p class="text-slate-400 text-sm">Cutting-edge AI visibility tool that delivers real value - low refund rates guaranteed</p>
+      </div><!-- Benefit 4 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Cash Prizes</h3>
+       <p class="text-slate-400 text-sm">Over $5,000 in launch prizes - compete for 1st, 2nd, and 3rd place rewards</p>
+      </div><!-- Benefit 5 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Done-For-You Assets</h3>
+       <p class="text-slate-400 text-sm">Complete promotional toolkit: emails, banners, social posts ready to use</p>
+      </div><!-- Benefit 6 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 card-hover">
+       <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Fast Support</h3>
+       <p class="text-slate-400 text-sm">Dedicated affiliate support team ready to help you maximize your promotions</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <section style="background:#F3EDF7;" class="py-16 md:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+     <img src="/wFGEI60.png" alt="RankBamboo section visual" class="w-full h-auto rounded-xl shadow-lg mx-auto">
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- What Is RankBamboo Section -->
+   <section id="product" class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="absolute top-1/2 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"><!-- Left Content -->
+      <div class="space-y-8">
+       <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30"><span class="text-brand-400">ðŸ¤–</span> <span class="text-sm font-medium text-brand-300">The Product</span>
+       </div>
+       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black"><span class="text-white">What Is </span> <span class="gradient-text">RankBamboo?</span></h2>
+       <p class="text-lg text-slate-400 leading-relaxed">RankBamboo is an AI-powered visibility tracking platform that helps businesses understand and improve their presence in AI search results like ChatGPT, Perplexity, Claude, and more.</p>
+       <div class="space-y-4">
+        <div class="flex items-start space-x-4">
+         <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+          <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Track AI Mentions</h4>
+          <p class="text-slate-400 text-sm">Monitor when and how AI platforms reference your brand or competitors</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+          <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Visibility Scoring</h4>
+          <p class="text-slate-400 text-sm">Get clear metrics on your AI search visibility with actionable insights</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+          <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Optimization Tips</h4>
+          <p class="text-slate-400 text-sm">Receive personalized recommendations to improve your AI presence</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Right Content - Product Mockup -->
+      <div class="relative">
+       <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 p-6 glow-effect"><!-- Browser Chrome -->
+        <div class="flex items-center space-x-2 mb-4 pb-4 border-b border-slate-700/50">
+         <div class="flex space-x-1.5">
+          <div class="w-3 h-3 rounded-full bg-red-400"></div>
+          <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+          <div class="w-3 h-3 rounded-full bg-green-400"></div>
+         </div>
+         <div class="flex-1 flex justify-center">
+          <div class="bg-slate-800/50 rounded-lg px-4 py-1.5 text-xs text-slate-400 font-mono">
+           app.rankbamboo.com
+          </div>
+         </div>
+        </div><!-- Dashboard Content -->
+        <div class="space-y-4"><!-- Header -->
+         <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+           <div class="w-8 h-8 rounded-lg gradient-bg"></div><span class="font-semibold text-sm">RankBamboo Dashboard</span>
+          </div><span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Live</span>
+         </div><!-- Stats Row -->
+         <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-800/50 rounded-xl p-3">
+           <div class="text-xs text-slate-400 mb-1">
+            Visibility
+           </div>
+           <div class="text-xl font-bold text-brand-400">
+            87%
+           </div>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-3">
+           <div class="text-xs text-slate-400 mb-1">
+            Mentions
+           </div>
+           <div class="text-xl font-bold text-green-400">
+            142
+           </div>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-3">
+           <div class="text-xs text-slate-400 mb-1">
+            Score
+           </div>
+           <div class="text-xl font-bold text-purple-400">
+            A+
+           </div>
+          </div>
+         </div><!-- AI Sources -->
+         <div class="bg-slate-800/30 rounded-xl p-4">
+          <div class="text-xs text-slate-400 mb-3">
+           AI Platform Coverage
+          </div>
+          <div class="space-y-2">
+           <div class="flex items-center justify-between"><span class="text-sm text-slate-300">ChatGPT</span>
+            <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+             <div class="w-4/5 h-full bg-brand-500 rounded-full"></div>
+            </div>
+           </div>
+           <div class="flex items-center justify-between"><span class="text-sm text-slate-300">Perplexity</span>
+            <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+             <div class="w-3/4 h-full bg-purple-500 rounded-full"></div>
+            </div>
+           </div>
+           <div class="flex items-center justify-between"><span class="text-sm text-slate-300">Claude</span>
+            <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+             <div class="w-2/3 h-full bg-green-500 rounded-full"></div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Floating Elements -->
+       <div class="absolute -bottom-4 -left-4 bg-green-500/90 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-lg shadow-green-500/30">
+        +24% visibility this week
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Problem / Market Shift Section -->
+   <section class="py-20 md:py-28 relative bg-slate-900/50">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-red-950/10 to-slate-950"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/30 mb-8"><span class="text-red-400">âš ï¸</span> <span class="text-sm font-medium text-red-300">The Problem</span>
+     </div>
+     <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-8 leading-tight"><span class="text-white">Search Is </span> <span class="text-red-400">Changing Forever</span></h2>
+     <p class="text-xl text-slate-400 mb-12 max-w-3xl mx-auto leading-relaxed">AI assistants are answering questions before users ever reach a website. Traditional SEO alone is no longer enough. Businesses need to understand their visibility in AI-powered search or risk becoming invisible.</p><!-- Stats Highlight -->
+     <div class="grid sm:grid-cols-3 gap-6 md:gap-8">
+      <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6">
+       <div class="text-4xl md:text-5xl font-black text-red-400 mb-2 stat-glow">
+        70%+
+       </div>
+       <p class="text-slate-400 text-sm">of searches may be influenced by AI within 2 years</p>
+      </div>
+      <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6">
+       <div class="text-4xl md:text-5xl font-black text-amber-400 mb-2 stat-glow">
+        17-30%
+       </div>
+       <p class="text-slate-400 text-sm">drop in organic traffic reported by some sites</p>
+      </div>
+      <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6">
+       <div class="text-4xl md:text-5xl font-black text-brand-400 mb-2 stat-glow">
+        9x
+       </div>
+       <p class="text-slate-400 text-sm">higher engagement when mentioned by AI platforms</p>
+      </div>
+     </div>
+     <div class="mt-12">
+      <p class="text-lg text-white font-medium">RankBamboo solves this by tracking AI visibility â€” <span class="gradient-text">the future of search intelligence.</span></p>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Funnel / OTO Section -->
+   <section id="funnel" class="py-20 md:py-28 relative">
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30 mb-6"><span class="text-brand-400">ðŸ“Š</span> <span class="text-sm font-medium text-brand-300">Sales Funnel</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Funnel </span> <span class="gradient-text">Structure</span></h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">Earn commissions at every step of the customer journey</p>
+     </div><!-- Funnel Steps -->
+     <div class="space-y-4"><!-- Front End -->
+      <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-brand-500/30 p-6 md:p-8">
+       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center space-x-4">
+         <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center text-xl font-bold flex-shrink-0">
+          FE
+         </div>
+         <div>
+          <h3 class="text-xl font-bold text-white">Front End - RankBamboo</h3>
+          <p class="text-slate-400 text-sm">Main product offering - AI Visibility Tracking</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-6">
+         <div class="text-center">
+          <div class="text-2xl font-bold text-green-400">
+           50%
+          </div>
+          <div class="text-xs text-slate-400">
+           Commission
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-2xl font-bold text-white">
+           $37-$67
+          </div>
+          <div class="text-xs text-slate-400">
+           Price Range
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- OTO 1 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 md:p-8 ml-4 md:ml-8">
+       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center space-x-4">
+         <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-lg font-bold flex-shrink-0">
+          1
+         </div>
+         <div>
+          <h3 class="text-lg font-bold text-white">OTO 1 - Pro Upgrade</h3>
+          <p class="text-slate-400 text-sm">Advanced features and extended tracking</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-6">
+         <div class="text-center">
+          <div class="text-xl font-bold text-green-400">
+           50%
+          </div>
+          <div class="text-xs text-slate-400">
+           Commission
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-xl font-bold text-white">
+           $67-$97
+          </div>
+          <div class="text-xs text-slate-400">
+           Price
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- OTO 2 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 md:p-8 ml-8 md:ml-16">
+       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center space-x-4">
+         <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-lg font-bold flex-shrink-0">
+          2
+         </div>
+         <div>
+          <h3 class="text-lg font-bold text-white">OTO 2 - Agency License</h3>
+          <p class="text-slate-400 text-sm">Multi-client and team features</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-6">
+         <div class="text-center">
+          <div class="text-xl font-bold text-green-400">
+           50%
+          </div>
+          <div class="text-xs text-slate-400">
+           Commission
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-xl font-bold text-white">
+           $97-$197
+          </div>
+          <div class="text-xs text-slate-400">
+           Price
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- OTO 3 -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 md:p-8 ml-12 md:ml-24">
+       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center space-x-4">
+         <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-lg font-bold flex-shrink-0">
+          3
+         </div>
+         <div>
+          <h3 class="text-lg font-bold text-white">OTO 3 - Reseller Rights</h3>
+          <p class="text-slate-400 text-sm">Sell RankBamboo and keep 100% profits</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-6">
+         <div class="text-center">
+          <div class="text-xl font-bold text-green-400">
+           50%
+          </div>
+          <div class="text-xs text-slate-400">
+           Commission
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-xl font-bold text-white">
+           $197-$297
+          </div>
+          <div class="text-xs text-slate-400">
+           Price
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Funnel Summary -->
+     <div class="mt-12 text-center">
+      <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-green-500/30 px-8 py-6">
+       <div class="text-center sm:text-left">
+        <div class="text-sm text-slate-400 mb-1">
+         Max Customer Value
+        </div>
+        <div class="text-3xl font-black text-green-400">
+         $500+
+        </div>
+       </div>
+       <div class="hidden sm:block w-px h-12 bg-slate-700"></div>
+       <div class="text-center sm:text-left">
+        <div class="text-sm text-slate-400 mb-1">
+         Your Potential Earnings
+        </div>
+        <div class="text-3xl font-black text-white">
+         $250+
+        </div>
+        <div class="text-xs text-slate-400">
+         per customer
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Promo Tools Section -->
+   <section id="tools" class="py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 mb-6"><span class="text-cyan-400">ðŸ› ï¸</span> <span class="text-sm font-medium text-cyan-300">Resources</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Promotional </span> <span class="gradient-text">Tools</span></h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">Everything you need to promote effectively â€” done for you</p>
+     </div><!-- Tools Grid -->
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Email Swipes -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 text-center card-hover">
+       <div class="w-16 h-16 rounded-2xl bg-brand-500/10 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-brand-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Email Swipes</h3>
+       <p class="text-slate-400 text-sm">Pre-written email sequences ready to send to your list</p>
+      </div><!-- Banners -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 text-center card-hover">
+       <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Banner Ads</h3>
+       <p class="text-slate-400 text-sm">High-converting banner images in all standard sizes</p>
+      </div><!-- Social Posts -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 text-center card-hover">
+       <div class="w-16 h-16 rounded-2xl bg-pink-500/10 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Social Content</h3>
+       <p class="text-slate-400 text-sm">Ready-to-post content for all social platforms</p>
+      </div><!-- Review Access -->
+      <div class="bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 text-center card-hover">
+       <div class="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+       </div>
+       <h3 class="text-lg font-bold text-white mb-2">Review Access</h3>
+       <p class="text-slate-400 text-sm">Get early access to create honest reviews</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Get Affiliate Link CTA Section -->
+   <section id="get-link" class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-brand-950/30 to-slate-950"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6"><span class="text-white">Ready to </span> <span class="gradient-text">Partner With Us?</span></h2>
+     <p class="text-xl text-slate-400 mb-12 max-w-2xl mx-auto">Get your affiliate link now and start earning 50% commissions when the launch begins</p><!-- CTA Card -->
+     <div class="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-brand-500/30 p-8 md:p-12 glow-effect max-w-2xl mx-auto">
+      <div class="space-y-6">
+       <div class="flex flex-wrap justify-center gap-4 mb-8">
+        <div class="commission-badge px-5 py-3 rounded-xl">
+         <div class="text-xl font-bold text-green-400">
+          50% Commissions
+         </div>
+        </div>
+        <div class="prize-card px-5 py-3 rounded-xl">
+         <div class="text-xl font-bold text-amber-400">
+          $5,000+ Prizes
+         </div>
+        </div>
+       </div><!-- Request Form -->
+       <form id="affiliate-form" class="space-y-4">
+        <div class="relative"><input type="email" id="affiliate-email" placeholder="Enter your email address" class="w-full px-6 py-4 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all" required>
+        </div><button type="submit" class="w-full gradient-bg px-8 py-4 rounded-xl text-lg font-bold hover:opacity-90 transition-all hover:scale-[1.02] flex items-center justify-center space-x-2" id="main-cta-button"> <span>Get Your Affiliate Link Now</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></button>
+       </form>
+       <p class="text-sm text-slate-400">By requesting a link, you agree to our affiliate terms. Links are approved within 24 hours.</p>
+      </div>
+     </div><!-- Trust Indicators -->
+     <div class="mt-12 flex flex-wrap justify-center gap-6">
+      <div class="flex items-center space-x-2 text-slate-400">
+       <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+       </svg><span class="text-sm">Instant Approval</span>
+      </div>
+      <div class="flex items-center space-x-2 text-slate-400">
+       <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+       </svg><span class="text-sm">Weekly Payouts</span>
+      </div>
+      <div class="flex items-center space-x-2 text-slate-400">
+       <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+       </svg><span class="text-sm">Dedicated Support</span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Orange Section -->
+   <section id="orange" class="py-0">
+    <iframe src="/orange.html" title="Orange Addition" class="w-full border-0 h-[980px] md:h-[940px] lg:h-[900px]" loading="lazy"></iframe>
+   </section><!-- Footer -->
+   <footer class="py-12 border-t border-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3">
+       <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+       </div><span class="text-lg font-bold">RankBamboo</span> <span class="px-2 py-1 text-xs font-medium bg-brand-500/20 text-brand-300 rounded-full border border-brand-500/30">JV Partner Program</span>
+      </div>
+      <div class="flex items-center space-x-6 text-sm text-slate-400"><a href="#" class="hover:text-white transition-colors">Contact JV Manager</a> <a href="#" class="hover:text-white transition-colors">Terms</a> <a href="#" class="hover:text-white transition-colors">Privacy</a>
+      </div>
+      <div class="text-sm text-slate-500">
+       Â© 2025 RankBamboo. All rights reserved.
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_headline: 'Partner With RankBamboo Launch',
+      hero_subheadline: 'RankBamboo Tracks Your Brand Visibility, Identifies What’s Blocking AI Recommendations,\nAnd Grows Your Presence Across Traditional Search Engines + AI Searches',
+      launch_date: 'January 15, 2025',
+      launch_time: '11:00 AM EST',
+      cta_button_text: 'Get Your Affiliate Link Now',
+      background_color: '#020617',
+      surface_color: '#0f172a',
+      text_color: '#e2e8f0',
+      primary_action_color: '#6366f1',
+      secondary_action_color: '#22c55e'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    const element = {
+      defaultConfig,
+      
+      onConfigChange: async (newConfig) => {
+        config = { ...defaultConfig, ...newConfig };
+        
+        // Update hero headline
+        const heroHeadline = document.getElementById('hero-headline');
+        if (heroHeadline && config.hero_headline) {
+          const parts = config.hero_headline.split(' ');
+          if (parts.length > 2) {
+            heroHeadline.innerHTML = `
+              <span class="text-white">${parts.slice(0, 2).join(' ')}</span>
+              <br>
+              <span class="gradient-text">${parts[2] || ''}</span>
+              <br>
+              <span class="text-white">${parts.slice(3).join(' ')}</span>
+            `;
+          } else {
+            heroHeadline.innerHTML = `<span class="gradient-text">${config.hero_headline}</span>`;
+          }
+        }
+        
+        // Update hero subheadline
+        const heroSubheadline = document.getElementById('hero-subheadline');
+        if (heroSubheadline) {
+          heroSubheadline.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+        }
+        
+        // Update launch date
+        const launchDateDisplay = document.getElementById('launch-date-display');
+        if (launchDateDisplay) {
+          launchDateDisplay.textContent = config.launch_date || defaultConfig.launch_date;
+        }
+        
+        // Update launch time
+        const launchTimeDisplay = document.getElementById('launch-time-display');
+        if (launchTimeDisplay) {
+          launchTimeDisplay.textContent = config.launch_time || defaultConfig.launch_time;
+        }
+        
+        // Update CTA buttons
+        const ctaButtons = ['hero-cta', 'main-cta-button'];
+        ctaButtons.forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            const span = btn.querySelector('span');
+            if (span) {
+              span.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+            }
+          }
+        });
+        
+        // Update colors
+        document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      },
+      
+      mapToCapabilities: (cfg) => ({
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      
+      mapToEditPanelValues: (cfg) => new Map([
+        ['hero_headline', cfg.hero_headline || defaultConfig.hero_headline],
+        ['hero_subheadline', cfg.hero_subheadline || defaultConfig.hero_subheadline],
+        ['launch_date', cfg.launch_date || defaultConfig.launch_date],
+        ['launch_time', cfg.launch_time || defaultConfig.launch_time],
+        ['cta_button_text', cfg.cta_button_text || defaultConfig.cta_button_text]
+      ])
+    };
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init(element);
+    }
+
+    // Countdown Timer (5 days from page load)
+    const launchDate = new Date(Date.now() + (5 * 24 * 60 * 60 * 1000));
+
+    function formatLaunchDate(date) {
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    function formatLaunchTime(date) {
+      return date.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+        timeZoneName: 'short'
+      });
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = launchDate - now;
+      
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        
+        const daysEl = document.getElementById('countdown-days');
+        const hoursEl = document.getElementById('countdown-hours');
+        const minsEl = document.getElementById('countdown-mins');
+        const secsEl = document.getElementById('countdown-secs');
+        
+        if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+        if (minsEl) minsEl.textContent = mins.toString().padStart(2, '0');
+        if (secsEl) secsEl.textContent = secs.toString().padStart(2, '0');
+      } else {
+        const daysEl = document.getElementById('countdown-days');
+        const hoursEl = document.getElementById('countdown-hours');
+        const minsEl = document.getElementById('countdown-mins');
+        const secsEl = document.getElementById('countdown-secs');
+
+        if (daysEl) daysEl.textContent = '00';
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minsEl) minsEl.textContent = '00';
+        if (secsEl) secsEl.textContent = '00';
+      }
+    }
+    
+    // Update launch date/time display and countdown
+    const launchDateDisplay = document.getElementById('launch-date-display');
+    const launchTimeDisplay = document.getElementById('launch-time-display');
+    if (launchDateDisplay) launchDateDisplay.textContent = formatLaunchDate(launchDate);
+    if (launchTimeDisplay) launchTimeDisplay.textContent = formatLaunchTime(launchDate);
+
+    // Update countdown every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Form submission handling
+    const affiliateForm = document.getElementById('affiliate-form');
+    if (affiliateForm) {
+      affiliateForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('affiliate-email');
+        const submitBtn = document.getElementById('main-cta-button');
+        
+        if (emailInput && submitBtn) {
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML = `
+            <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Processing...</span>
+          `;
+          submitBtn.disabled = true;
+          
+          // Simulate processing
+          setTimeout(() => {
+            submitBtn.innerHTML = `
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Request Submitted!</span>
+            `;
+            submitBtn.classList.remove('gradient-bg');
+            submitBtn.classList.add('bg-green-600');
+            
+            emailInput.value = '';
+            
+            // Reset after delay
+            setTimeout(() => {
+              submitBtn.innerHTML = originalText;
+              submitBtn.classList.add('gradient-bg');
+              submitBtn.classList.remove('bg-green-600');
+              submitBtn.disabled = false;
+            }, 3000);
+          }, 1500);
+        }
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d0f7982015d94b4',t:'MTc3MTYwNTkyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
+
+
